@@ -1,12 +1,12 @@
 // Finds the page for the current address, renders it and attaches its behaviour.
 import { siteRoot } from '../lib/vendor.js';
-import { freezeReducedMotionIcons } from '../lib/icons.js?v=628';
+import { freezeReducedMotionIcons } from '../lib/icons.js?v=636';
 import { catBlurb, catName, t } from './i18n.js';
 import { go, href, normalizePath } from './nav.js';
-import { SITE, categoryBySlug, isKnownPath, toolBySlug, toolsIn } from './registry.js?v=628';
-import * as view from './render.js?v=628';
-import { closeMobileSidebar, syncSidebarActive, wireShell } from './shell.js?v=628';
-import * as page from './interact.js?v=628';
+import { SITE, categoryBySlug, isKnownPath, toolBySlug, toolsIn } from './registry.js?v=636';
+import * as view from './render.js?v=636';
+import { closeMobileSidebar, syncSidebarActive, wireShell } from './shell.js?v=636';
+import * as page from './interact.js?v=636';
 import { state } from './state.js';
 import { settings } from './store.js';
 

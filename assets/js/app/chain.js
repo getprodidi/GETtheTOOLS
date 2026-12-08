@@ -2,7 +2,7 @@
 import { el } from '../lib/dom.js';
 import { t } from './i18n.js';
 import { go, href, normalizePath } from './nav.js';
-import { TOOLS, toolsForFiles } from './registry.js?v=628';
+import { TOOLS, toolsForFiles } from './registry.js?v=636';
 import { state } from './state.js';
 import { settings } from './store.js';
 

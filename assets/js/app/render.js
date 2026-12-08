@@ -1,10 +1,10 @@
 // Page markup as strings. The page generator writes these into static HTML files and the
 // browser app reuses them when navigating, so both stay identical. No DOM access here.
 
-import { CATEGORIES, MOST_USED, QUICK_ACTIONS, SITE, TOOLS, categoryBySlug, searchTools, toolBySlug, toolsIn } from './registry.js?v=628';
+import { CATEGORIES, MOST_USED, QUICK_ACTIONS, SITE, TOOLS, categoryBySlug, searchTools, toolBySlug, toolsIn } from './registry.js?v=636';
 import { catBlurb, catName, pluralTools, t } from './i18n.js';
 import { FILE_KINDS, acceptsKind, kindCounts, toolKinds } from '../lib/filekinds.js';
-import { iconHTML } from '../lib/icons.js?v=628';
+import { iconHTML } from '../lib/icons.js?v=636';
 import { escapeHtml as esc } from '../lib/format.js';
 
 const toolHref = (tool, root = '') => `${root}tools/${tool.slug}/`;
@@ -98,14 +98,14 @@ export function sidebarHTML({ root = '', active = '', activeCategory = '', activ
 }
 
 const RELEASE_TICKER_ITEMS = [
-  { slug: 'graphing-calculator', en: 'Graphing & Matrix Calculator (Cartesian, polar, calculus)', id: 'Kalkulator Grafik & Matriks (Kartesian, polar, kalkulus)' },
-  { slug: 'erd-studio', en: 'Database Schema & ERD Studio (DBML/SQL to diagram)', id: 'Database Schema & ERD Studio (DBML/SQL ke diagram)' },
-  { slug: 'markdown-slides', en: 'Markdown Slide Deck Studio (KaTeX, Presenter Mode, HTML/PDF)', id: 'Markdown Slide Deck Studio (KaTeX, Mode Presentasi)' },
-  { slug: 'model-viewer-3d', en: '3D Model Viewer & Print Inspector (STL, OBJ, GLB/GLTF)', id: '3D Model Viewer & Inspektor Cetak 3D (STL, OBJ, GLB)' },
-  { slug: 'epub-reader', en: 'EPUB E-Book Reader & Converter (MD, HTML, TXT)', id: 'Pembaca & Konverter E-Book EPUB (MD, HTML, TXT)' },
-  { slug: 'geo-studio', en: 'GeoJSON, GPX & KML Map + Elevation Studio', id: 'Studio Peta Vektor & Elevasi GeoJSON, GPX, KML' },
-  { slug: 'pgp-studio', en: 'Offline PGP / GPG Crypto Studio (Ed25519, RSA, Sign)', id: 'Studio Kripto PGP / GPG Offline (Ed25519, RSA, Sign)' },
-  { slug: 'project-planner', en: 'Mind Map, Kanban & Gantt Project Planner', id: 'Perencana Proyek Mind Map, Kanban & Gantt' },
+  { slug: 'id-photo-maker', en: 'Pas Photo & ID Print Sheet Maker (300 DPI Red/Blue Backdrop, 4R/A4)', id: 'Pas Foto & Cetak Lembar 4R/A4 (Latar Merah/Biru 300 DPI)' },
+  { slug: 'certificate-studio', en: 'Bulk Certificate & Event Badge Studio (CSV, QR, ZIP, Multi-Page PDF)', id: 'Studio Sertifikat Massal & Badge Acara (CSV, QR, ZIP, PDF)' },
+  { slug: 'subtitle-studio', en: 'Subtitle & Captions Studio (SRT/VTT/LRC, Sync, FPS Scale)', id: 'Studio Subtitle & Takarir (SRT/VTT/LRC, Sinkron Video, FPS)' },
+  { slug: 'teleprompter', en: 'Fullscreen Teleprompter Studio (WPM Scroll, Glass Mirror Flip)', id: 'Studio Teleprompter Layar Penuh (Kecepatan WPM, Mirror Kaca)' },
+  { slug: 'har-analyzer', en: 'HAR Network Waterfall Analyzer (cURL Export & Token Redaction)', id: 'Analis Waterfall Jaringan HAR (Ekspor cURL & Redaksi Token)' },
+  { slug: 'shamir-steg-studio', en: 'Shamir K-of-N Secret Splitter & PNG AES Steganography', id: 'Pemecah Rahasia Shamir K-of-N & Steganografi PNG AES-256' },
+  { slug: 'image-vectorizer', en: 'Image to SVG Vector Tracer (Monochrome & K-Means Multi-Color)', id: 'Konverter Gambar ke Vektor SVG (Monokrom & Multi-Warna)' },
+  { slug: 'css-layout-motion-studio', en: 'CSS Cubic-Bezier, @keyframes & Grid/Flex Visual Studio', id: 'Studio CSS Cubic-Bezier, @keyframes & Tata Letak Grid/Flex' },
 ];
 
 export function releaseTickerGroupHTML({ root = '', lang = 'en', clone = false } = {}) {
@@ -117,7 +117,7 @@ export function releaseTickerGroupHTML({ root = '', lang = 'en', clone = false }
 }
 
 export function releaseBannerHTML({ root = '', lang = 'en' } = {}) {
-  return `<div class="release-bar" data-release-bar="v628" role="region" aria-label="${esc(t(lang, 'releaseRegion'))}">
+  return `<div class="release-bar" data-release-bar="v636" role="region" aria-label="${esc(t(lang, 'releaseRegion'))}">
   <span class="release-bar__badge" data-release-label>${esc(t(lang, 'releaseLabel'))}</span>
   <div class="release-bar__viewport">
     <div class="release-bar__track">

@@ -1,6 +1,6 @@
 // The catalog of tools and categories. Pure data: imported by the browser app and by the
 // page generator, so it must not touch the DOM.
-import { EXTRA_TOOLS } from './catalog-extra.js?v=628';
+import { EXTRA_TOOLS } from './catalog-extra.js?v=636';
 export const SITE = {
   name: 'GETtheTOOLS',
   mark: 'GET',

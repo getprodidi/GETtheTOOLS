@@ -1027,3 +1027,102 @@ test('wave 2 flagship libs: graphmath, erd, slides, mesh3d, epub, geo, and plann
   assert.match(pl.renderGanttSvg(st.tasks), /<svg /);
   assert.match(pl.exportPlannerMarkdown(st), /## Kanban Tasks/);
 });
+
+test('wave 3 flagship libs: idphoto, certificate, subtitle, har, secret-sharing, vectorizer, and cssstudio', async () => {
+  const idp = await import('../assets/js/lib/idphoto.js');
+  assert.equal(idp.mmToPx(30, 300), 354);
+  const crop = idp.computeIdCropRect(1000, 1000, 0.75);
+  assert.equal(Math.round(crop.sw), 750);
+  assert.equal(Math.round(crop.sh), 1000);
+  const sheet = idp.computePrintSheetLayout({ photoWmm: 30, photoHmm: 40, sheetWmm: 102, sheetHmm: 152, gapMm: 4, marginMm: 6, dpi: 300 });
+  assert.ok(sheet.cols >= 2 && sheet.rows >= 2 && sheet.slots.length >= 8);
+
+  const cert = await import('../assets/js/lib/certificate.js');
+  const sampleCohort = cert.parseRecipients(cert.SAMPLE_COHORT);
+  assert.ok(sampleCohort.length >= 3);
+  const headerParsed = cert.parseRecipients('name,role\nAlice,Speaker\nBob', 'EV-2026');
+  assert.equal(headerParsed.length, 2);
+  assert.equal(headerParsed[1].role, 'Participant');
+  assert.equal(headerParsed[1].code, 'EV-2026-002');
+
+  const sub = await import('../assets/js/lib/subtitle.js');
+  const parsedSrt = sub.parseSubtitles(sub.SAMPLE_SRT);
+  assert.ok(parsedSrt.cues.length >= 3);
+  const shifted = sub.shiftCues(parsedSrt.cues, 500);
+  assert.equal(shifted[0].startMs, parsedSrt.cues[0].startMs + 500);
+  const vttOut = sub.serializeSubtitles(shifted, 'vtt');
+  assert.match(vttOut, /^WEBVTT/);
+  assert.equal(sub.parseSubtitles(vttOut).cues.length, shifted.length);
+  const lrcOut = sub.serializeSubtitles(shifted, 'lrc');
+  assert.equal(sub.parseSubtitles(lrcOut).cues.length, shifted.length);
+  const cueMetrics = sub.inspectCueMetrics([
+    { startMs: 0, endMs: 500, text: 'Way too fast caption text line here' },
+    { startMs: 400, endMs: 1200, text: 'Overlap' },
+  ]);
+  assert.equal(cueMetrics[0].tooFast, true);
+  assert.equal(cueMetrics[0].tooShort, true);
+  assert.equal(cueMetrics[1].overlap, true);
+
+  const har = await import('../assets/js/lib/har.js');
+  const parsedHar = har.parseHarText(har.createSampleHar());
+  assert.ok(parsedHar.entries.length >= 3);
+  const sampleRaw = {
+    log: {
+      entries: [{
+        request: {
+          method: 'POST',
+          url: 'https://api.example.test/auth',
+          headers: [{ name: 'Authorization', value: 'Bearer super-secret-jwt' }],
+          cookies: [{ name: 'sid', value: 'abc' }],
+        },
+        response: { status: 200, headers: [{ name: 'Set-Cookie', value: 'sid=abc' }] },
+      }],
+    },
+  };
+  const parsedAuthHar = har.parseHarText(JSON.stringify(sampleRaw));
+  const redactedCurl = har.entryToCurl(parsedAuthHar.entries[0], { redactSecrets: true });
+  assert.ok(redactedCurl.includes('[REDACTED]') && !redactedCurl.includes('super-secret-jwt'));
+  const redactedHar = har.redactHarObject(sampleRaw);
+  assert.equal(redactedHar.log.entries[0].request.headers[0].value, '[REDACTED]');
+  assert.equal(redactedHar.log.entries[0].request.cookies.length, 0);
+
+  const ss = await import('../assets/js/lib/secret-sharing.js');
+  const shares = ss.splitSecretShamir('Local First 2026!', 3, 5);
+  assert.equal(shares.length, 5);
+  assert.equal(ss.combineSecretShamir([shares[0], shares[2], shares[4]]), 'Local First 2026!');
+  assert.throws(() => ss.combineSecretShamir([shares[0], shares[1]]));
+  const rgba = new Uint8ClampedArray(64 * 64 * 4).fill(200);
+  const stegRgba = ss.embedBytesInRgba(rgba, 64, 64, 'Hidden PNG LSB 2026');
+  assert.equal(ss.extractBytesFromRgba(stegRgba), 'Hidden PNG LSB 2026');
+
+  const vec = await import('../assets/js/lib/vectorizer.js');
+  const bmp = new Uint8ClampedArray(24 * 24 * 4).fill(255);
+  for (let y = 7; y <= 16; y += 1) {
+    for (let x = 7; x <= 16; x += 1) {
+      const o = (y * 24 + x) * 4;
+      bmp[o] = 16; bmp[o + 1] = 16; bmp[o + 2] = 20;
+    }
+  }
+  const monoSvg = vec.traceImageToSvg(bmp, 24, 24, { mode: 'mono', minArea: 4 });
+  assert.equal(monoSvg.layers, 1);
+  assert.match(monoSvg.svg, /<path /);
+  const colorSvg = vec.traceImageToSvg(bmp, 24, 24, { mode: 'color', colors: 3, minArea: 4 });
+  assert.ok(colorSvg.layers >= 1);
+  assert.match(colorSvg.svg, /<svg /);
+
+  const cs = await import('../assets/js/lib/cssstudio.js');
+  const bezPts = cs.sampleCubicBezier(0.16, 1, 0.3, 1, 20);
+  assert.equal(bezPts.length, 21);
+  assert.equal(cs.formatCubicBezier(0.16, 1, 0.3, 1), 'cubic-bezier(0.16, 1, 0.3, 1)');
+  const kfCss = cs.generateKeyframesCss({
+    name: 'popIn',
+    stops: [
+      { pct: 0, tx: 0, ty: 10, scale: 0.9, rotate: 0, opacity: 0, radius: 8 },
+      { pct: 100, tx: 0, ty: 0, scale: 1, rotate: 0, opacity: 1, radius: 12 },
+    ],
+  });
+  assert.match(kfCss, /@keyframes popIn/);
+  const lay = cs.generateLayoutCss({ mode: 'grid', cols: 3, gap: 16 });
+  assert.match(lay.css, /grid-template-columns: repeat\(3, minmax\(0, 1fr\)\)/);
+  assert.match(lay.html, /<div class="layout-container">/);
+});

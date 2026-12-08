@@ -1,12 +1,12 @@
 // Page behaviour. The markup comes from render.js; this attaches events to it.
 import { el, qs, qsa } from '../lib/dom.js';
-import { iconHTML } from '../lib/icons.js?v=628';
+import { iconHTML } from '../lib/icons.js?v=636';
 import { debounce, escapeHtml as esc } from '../lib/format.js';
 import { pluralTools, t } from './i18n.js';
 import { href, go, normalizePath } from './nav.js';
-import { TOOLS, searchTools, toolBySlug, toolsForFiles } from './registry.js?v=628';
-import { browseBodyHTML } from './render.js?v=628';
-import { setLang } from './shell.js?v=628';
+import { TOOLS, searchTools, toolBySlug, toolsForFiles } from './registry.js?v=636';
+import { browseBodyHTML } from './render.js?v=636';
+import { setLang } from './shell.js?v=636';
 import { state } from './state.js';
 import { applyTheme, exportBackup, favorites, importBackup, recent, settings, studioPresets } from './store.js';
 import { downloadText, icon, notice, toast } from '../ui.js';
@@ -364,7 +364,7 @@ export async function wireTool(main, tool) {
   }));
 
   try {
-    const module = await import(`../tools/${tool.module}.js?v=628`);
+    const module = await import(`../tools/${tool.module}.js?v=636`);
     const definition = tool.export ? module[tool.export] : module.default;
     body.replaceChildren();
     await definition.mount(body, {

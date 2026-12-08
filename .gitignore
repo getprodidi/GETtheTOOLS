@@ -1,0 +1,23 @@
+# Local scratch and agent artifacts
+.zwork/
+CHECKPOINT.md
+jellykit-notes.md
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Dependencies, logs, archives, and secrets
+node_modules/
+*.log
+*.tar.gz
+*.zip
+*.ppk
+*.pem
+*.key
+.env
+.env.*

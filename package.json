@@ -1,0 +1,12 @@
+{
+  "name": "getthetools",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A local toolbox of browser-only tools for everyday files and text.",
+  "scripts": {
+    "start": "node scripts/server.mjs",
+    "build": "node scripts/build-pages.mjs",
+    "test": "node tests/run.mjs"
+  }
+}

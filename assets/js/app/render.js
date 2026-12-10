@@ -1,10 +1,10 @@
 // Page markup as strings. The page generator writes these into static HTML files and the
 // browser app reuses them when navigating, so both stay identical. No DOM access here.
 
-import { CATEGORIES, MOST_USED, QUICK_ACTIONS, SITE, TOOLS, categoryBySlug, searchTools, toolBySlug, toolsIn } from './registry.js?v=636';
+import { CATEGORIES, MOST_USED, QUICK_ACTIONS, SITE, TOOLS, categoryBySlug, searchTools, toolBySlug, toolsIn } from './registry.js?v=637';
 import { catBlurb, catName, pluralTools, t } from './i18n.js';
 import { FILE_KINDS, acceptsKind, kindCounts, toolKinds } from '../lib/filekinds.js';
-import { iconHTML } from '../lib/icons.js?v=636';
+import { iconHTML } from '../lib/icons.js?v=637';
 import { escapeHtml as esc } from '../lib/format.js';
 
 const toolHref = (tool, root = '') => `${root}tools/${tool.slug}/`;
@@ -98,6 +98,7 @@ export function sidebarHTML({ root = '', active = '', activeCategory = '', activ
 }
 
 const RELEASE_TICKER_ITEMS = [
+  { slug: 'invoice-generator', en: 'Invoice Generator Pro (3 Templates, 140+ Currencies, Multi-Tax, QR, Signature, PDF)', id: 'Invoice Generator Pro (3 Template, 140+ Mata Uang, PPN/Multi-Pajak, QR, Tanda Tangan, PDF)' },
   { slug: 'id-photo-maker', en: 'Pas Photo & ID Print Sheet Maker (300 DPI Red/Blue Backdrop, 4R/A4)', id: 'Pas Foto & Cetak Lembar 4R/A4 (Latar Merah/Biru 300 DPI)' },
   { slug: 'certificate-studio', en: 'Bulk Certificate & Event Badge Studio (CSV, QR, ZIP, Multi-Page PDF)', id: 'Studio Sertifikat Massal & Badge Acara (CSV, QR, ZIP, PDF)' },
   { slug: 'subtitle-studio', en: 'Subtitle & Captions Studio (SRT/VTT/LRC, Sync, FPS Scale)', id: 'Studio Subtitle & Takarir (SRT/VTT/LRC, Sinkron Video, FPS)' },
@@ -117,7 +118,7 @@ export function releaseTickerGroupHTML({ root = '', lang = 'en', clone = false }
 }
 
 export function releaseBannerHTML({ root = '', lang = 'en' } = {}) {
-  return `<div class="release-bar" data-release-bar="v636" role="region" aria-label="${esc(t(lang, 'releaseRegion'))}">
+  return `<div class="release-bar" data-release-bar="v637" role="region" aria-label="${esc(t(lang, 'releaseRegion'))}">
   <span class="release-bar__badge" data-release-label>${esc(t(lang, 'releaseLabel'))}</span>
   <div class="release-bar__viewport">
     <div class="release-bar__track">

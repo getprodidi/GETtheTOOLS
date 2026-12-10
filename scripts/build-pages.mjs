@@ -168,7 +168,7 @@ function pageHTML(entry) {
 <link rel="icon" href="${up}assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${up}apple-touch-icon.png">
 <link rel="manifest" href="${up}manifest.webmanifest">
-<link rel="stylesheet" href="${up}assets/css/app.css?v=636">
+<link rel="stylesheet" href="${up}assets/css/app.css?v=637">
 <link rel="preload" href="${up}assets/vendor/fonts/geist-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${up}assets/vendor/fonts/geist-mono-variable.woff2" as="font" type="font/woff2" crossorigin>${ldJson}
 <script>${THEME_SCRIPT}</script>
@@ -184,7 +184,7 @@ ${view.headerHTML({ root: up, context })}
 ${view.footerHTML({ root: up })}
 </div>
 </div>
-<script type="module" src="${up}assets/js/main.js?v=636"></script>
+<script type="module" src="${up}assets/js/main.js?v=637"></script>
 <script>${FILE_NOTICE_SCRIPT}</script>
 </body>
 </html>

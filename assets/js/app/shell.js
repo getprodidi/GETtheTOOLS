@@ -1,10 +1,10 @@
 // Header and sidebar behaviour: theme, language, drawer/rail state, shortcuts and search palette.
-import { SITE, TOOLS, categoryBySlug, searchTools, toolBySlug, toolsIn } from './registry.js?v=636';
+import { SITE, TOOLS, categoryBySlug, searchTools, toolBySlug, toolsIn } from './registry.js?v=637';
 import { catName, normalizeLang, t } from './i18n.js';
 import { el } from '../lib/dom.js';
 import { escapeHtml as esc } from '../lib/format.js';
 import { go, href } from './nav.js';
-import { releaseTickerGroupHTML, sidebarCategoryToolsHTML } from './render.js?v=636';
+import { releaseTickerGroupHTML, sidebarCategoryToolsHTML } from './render.js?v=637';
 import { applyLang, applySidebarState, applyTheme, favorites, isDark, recent, settings } from './store.js';
 import { toast } from '../ui.js';
 
@@ -299,7 +299,7 @@ function syncReleaseTicker(rawLang) {
   const bar = document.querySelector('[data-release-bar]');
   if (!bar) return;
   const lang = normalizeLang(rawLang);
-  const ver = bar.dataset.releaseBar || 'v636';
+  const ver = bar.dataset.releaseBar || 'v637';
   let dismissed = false;
   let paused = false;
   try {
@@ -376,7 +376,7 @@ export function wireShell() {
     } else if (action === 'dismiss-ticker') {
       const bar = document.querySelector('[data-release-bar]');
       if (bar) {
-        const ver = bar.dataset.releaseBar || 'v636';
+        const ver = bar.dataset.releaseBar || 'v637';
         try { localStorage.setItem(TICKER_DISMISS_KEY, ver); } catch {}
         bar.hidden = true;
       }

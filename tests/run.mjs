@@ -1126,3 +1126,84 @@ test('wave 3 flagship libs: idphoto, certificate, subtitle, har, secret-sharing,
   assert.match(lay.css, /grid-template-columns: repeat\(3, minmax\(0, 1fr\)\)/);
   assert.match(lay.html, /<div class="layout-container">/);
 });
+
+test('invoice pro engine: multi-tax, inclusive pricing, per-line overrides, words, QR, CSV, backup, templates and PDF', async () => {
+  const inv = await import('../assets/js/lib/invoice.js');
+  const base = inv.createDefaultInvoice(new Date('2026-12-10T00:00:00Z'));
+  assert.equal(inv.computeDueDate('2026-12-10', 'net-14'), '2026-12-24');
+  assert.equal(inv.computeDueDate('2026-12-10', 'receipt'), '2026-12-10');
+  assert.equal(inv.incrementInvoiceNumber('INV-2026-009'), 'INV-2026-010');
+
+  // Default invoice calculation (3480 subtotal, 8.5% tax = 295.80, total = 3775.80)
+  const calc1 = inv.calculateInvoice(base);
+  assert.equal(calc1.subtotal, 3480);
+  assert.equal(calc1.taxTotal, 295.8);
+  assert.equal(calc1.total, 3775.8);
+
+  // Discount % + shipping + amount paid + stacked taxes (CGST + SGST)
+  const multi = inv.normalizeInvoice({
+    ...base,
+    taxes: [{ name: 'CGST', rate: 9 }, { name: 'SGST', rate: 9 }],
+    discount: 10,
+    discountType: 'percent',
+    shipping: 50,
+    amountPaid: 1000,
+  });
+  const calc2 = inv.calculateInvoice(multi);
+  assert.equal(calc2.discountAmount, 348);
+  assert.equal(calc2.taxBreakdown.length, 2);
+  assert.equal(calc2.taxBreakdown[0].amount, 281.88);
+  assert.equal(calc2.taxTotal, 563.76);
+  assert.equal(calc2.total, 3745.76);
+  assert.equal(calc2.balanceDue, 2745.76);
+
+  // Tax-inclusive pricing extracts tax without inflating total
+  const incl = inv.calculateInvoice({ ...base, pricesIncludeTax: true, taxes: [{ name: 'PPN', rate: 11 }] });
+  assert.equal(incl.total, 3480);
+  assert.equal(incl.taxTotal, 344.86);
+
+  // Per-line unit/discount/tax override
+  const perLine = inv.calculateInvoice({
+    ...base,
+    perLineMode: true,
+    taxes: [{ name: 'Tax', rate: 10 }],
+    items: [
+      { description: 'A', quantity: 2, unit: 'hrs', price: 100, discount: 10, taxRate: '' },
+      { description: 'B', quantity: 1, unit: 'pcs', price: 200, discount: 0, taxRate: 5 },
+    ],
+  });
+  assert.equal(perLine.lines[0].amount, 180);
+  assert.equal(perLine.subtotal, 380);
+  assert.equal(perLine.taxTotal, 28); // 18 (10% of 180) + 10 (5% of 200)
+
+  // Amount in words (English & Indonesian)
+  assert.match(inv.amountToWords(2448.22, 'USD', 'en-US'), /Two thousand four hundred forty-eight US dollars and 22\/100 only/);
+  assert.match(inv.amountToWords(1250000, 'IDR', 'id-ID'), /Satu juta dua ratus lima puluh ribu rupiah/);
+
+  // Payment QR payloads
+  assert.match(inv.buildPaymentQrPayload({ ...base, qrMode: 'upi', upiId: 'studio@okaxis' }, calc1), /^upi:\/\/pay\?pa=studio%40okaxis/);
+  assert.equal(inv.buildPaymentQrPayload({ ...base, qrMode: 'paylink', payLink: 'https://paypal.me/demo' }, calc1), 'https://paypal.me/demo');
+
+  // CSV & backup restore (bundle + legacy v1 single draft)
+  const csv = inv.invoicesToCsv([base]);
+  assert.match(csv, /^Number,Type,Date,Due,Client,Currency,Total,Paid,Balance,Status/);
+  assert.match(csv, /INV-2026-001/);
+  const legacyRes = inv.parseBackupPayload(JSON.stringify({ invoiceNumber: 'OLD-1', currency: 'Rp ', taxRate: 11, items: [{ description: 'Jasa', quantity: 1, price: 500000 }] }));
+  assert.equal(legacyRes.kind, 'single');
+  assert.equal(legacyRes.invoice.currency, 'IDR');
+  assert.equal(legacyRes.invoice.taxes[0].rate, 11);
+
+  // Paper HTML templates render cleanly without em dashes
+  for (const tpl of ['classic', 'modern', 'minimal']) {
+    const html = inv.renderInvoiceDocumentHtml({ ...multi, template: tpl, status: 'paid', showWords: true, signerName: 'Bagus Setiawan' }, calc2, { qrSvg: '<svg></svg>' });
+    assert.match(html, /PAID/);
+    assert.match(html, /Bagus Setiawan/);
+    assert.match(html, /Balance due in words:/);
+    assert.equal(html.includes('\u2014'), false);
+  }
+
+  // Contrast helper & PDF-safe money formatting
+  assert.equal(inv.contrastInkForHex('#FFD84D'), '#111115');
+  assert.equal(inv.contrastInkForHex('#1A2B6D'), '#ffffff');
+  assert.match(inv.formatMoneyPdfSafe(1500, 'INR', 'en-IN'), /INR/);
+});

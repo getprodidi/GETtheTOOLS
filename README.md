@@ -20,7 +20,7 @@ Live site: https://gettools.my.id
   - **3D Model Viewer & Print Inspector** for STL, OBJ, GLB, and GLTF meshes in WebGL with dimensions, volume, surface area, and transparent PNG snapshots.
   - **EPUB E-Book Reader & Converter** (`fflate`), **GeoJSON / GPX / KML Map & Elevation Studio**, and **Mind Map, Kanban & Gantt Planner**.
   - **Offline PGP / GPG Crypto Studio** (`OpenPGP.js`), **Local OCR** (`Tesseract.js` WASM with English + Indonesian models), **ATS Resume & CV Builder**, **Mermaid Diagram Studio**, **Photo Editor**, and **Screenshot Studio**.
-  - **Wave 3 Studios:** **Pas Photo & ID Print Sheet Maker**, **Bulk Certificate & Event Badge Studio**, **Subtitle & Captions Studio (SRT/VTT/LRC)**, **Fullscreen Teleprompter Studio**, **HAR Network Waterfall Analyzer**, **Shamir Secret Splitter & PNG AES Steganography**, **Image to SVG Vector Tracer**, and **CSS Bezier, Keyframes & Grid/Flex Studio**.
+  - **Wave 3 Studios:** **Invoice Generator Pro** (3 templates, 140+ currencies, multi-tax/PPN/GST, payment QR, signature, saved clients/items, direct PDF), **Pas Photo & ID Print Sheet Maker**, **Bulk Certificate & Event Badge Studio**, **Subtitle & Captions Studio (SRT/VTT/LRC)**, **Fullscreen Teleprompter Studio**, **HAR Network Waterfall Analyzer**, **Shamir Secret Splitter & PNG AES Steganography**, **Image to SVG Vector Tracer**, and **CSS Bezier, Keyframes & Grid/Flex Studio**.
 - **Tool chaining ("Send to tool")**, portable JSON settings backup, and offline PWA support via `manifest.webmanifest` and `sw.js`.
 
 ## Running locally
@@ -37,7 +37,7 @@ Requires Node.js (used only for the local static server, static page generator, 
 # Rebuild all 655 static HTML pages, sitemap.xml, and robots.txt
 node scripts/build-pages.mjs
 
-# Run all 36 unit, module syntax, static-link, and hygiene tests
+# Run all 37 unit, module syntax, static-link, and hygiene tests
 node tests/run.mjs
 ```
 
@@ -50,7 +50,7 @@ manifest.webmanifest     Web app manifest with bundled SVG icon
 sw.js                    Service worker for offline shell caching
 scripts/server.mjs       Zero-dependency Node static dev server
 scripts/build-pages.mjs  Static HTML generator for all 655 routes
-tests/run.mjs            36-test suite covering pure-JS libs, catalog, and HTML links
+tests/run.mjs            37-test suite covering pure-JS libs, catalog, and HTML links
 assets/css/app.css       Unified Black Obsidian / Black Chrome stylesheet (Dark & Light)
 assets/js/main.js        Browser entry point
 assets/js/ui.js          Shared UI primitives and helpers

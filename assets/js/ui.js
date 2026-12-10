@@ -2,10 +2,10 @@
 import { el } from './lib/dom.js';
 import { formatHex, parseColor } from './lib/color.js';
 import { JsonError, lineColumn } from './lib/json.js';
-import { iconHTML } from './lib/icons.js?v=636';
+import { iconHTML } from './lib/icons.js?v=637';
 import { openSendTextDialog } from './app/chain.js';
 import { t } from './app/i18n.js';
-import { matchesAccept } from './app/registry.js?v=636';
+import { matchesAccept } from './app/registry.js?v=637';
 import { settings } from './app/store.js';
 import { filesFromDataTransfer } from './lib/files.js';
 

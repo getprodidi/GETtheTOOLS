@@ -1,6 +1,6 @@
 // The catalog of tools and categories. Pure data: imported by the browser app and by the
 // page generator, so it must not touch the DOM.
-import { EXTRA_TOOLS } from './catalog-extra.js?v=636';
+import { EXTRA_TOOLS } from './catalog-extra.js?v=637';
 export const SITE = {
   name: 'GETtheTOOLS',
   mark: 'GET',
@@ -443,14 +443,14 @@ export const CORE_TOOLS = [
     ],
     related: ['compound-interest-calculator', 'percentage-calculator', 'invoice-generator'],
   }),
-  tool('invoice-generator', 'Invoice generator', 'business', 'Write an itemized invoice, print or save it as PDF, or save a JSON draft.', {
-    keywords: 'bill receipt pdf print line items tax discount shipping draft',
+  tool('invoice-generator', 'Invoice generator', 'business', 'Create invoices with 3 templates, 140+ currencies, multi-tax, payment QR, signature, saved clients/items, print, and direct PDF export.', {
+    keywords: 'invoice generator bill receipt pdf print line items multi tax ppn gst vat discount shipping logo qr upi qris signature saved clients backup csv',
     accept: ['.json', 'application/json'],
     about: [
-      'Edit sender, client, dates, currency, line items, discounts, shipping and taxes right on the sheet, then choose Print / Save as PDF to produce a clean page with all toolbar controls hidden.',
-      'Drafts can be saved locally as JSON files and reloaded later. No invoice numbers or client details ever leave this browser.',
+      'Build itemized invoices with live paper preview across Classic, Modern, and Minimal templates, custom accent colors, logo upload, 140+ currencies, 14 regional number/date formats, status stamps, payment QR codes (Pay link, UPI, QRIS), and drawn or typed signatures.',
+      'Supports multi-tax stacking (such as PPN or CGST + SGST), tax-inclusive pricing, per-line units/discounts/taxes, total in words, direct vector PDF download, and browser-saved clients, items, and invoice history with CSV and JSON backup.',
     ],
-    related: ['vat-tax-calculator', 'discount-calculator', 'loan-calculator'],
+    related: ['receipt-generator', 'proforma-invoice', 'quote-generator', 'vat-tax-calculator'],
   }),
   tool('vat-tax-calculator', 'VAT & tax calculator', 'business', 'Add sales tax or VAT to a net price, or extract tax from a gross total.', {
     keywords: 'vat gst sales tax net gross inclusive exclusive rate',

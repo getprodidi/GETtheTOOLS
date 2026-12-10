@@ -1,5 +1,5 @@
 // Offline cache for GETtheTOOLS static shell and vendored libraries.
-const CACHE = 'getthetools-v9';
+const CACHE = 'getthetools-v10';
 const PRECACHE = [
   './',
   './index.html',

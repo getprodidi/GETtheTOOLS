@@ -1,3 +1,3 @@
-import { boot } from './app/router.js?v=636';
+import { boot } from './app/router.js?v=637';
 
 boot();
